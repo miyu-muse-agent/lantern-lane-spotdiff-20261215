@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Lantern Lane — an original spot-the-difference game.
+     makefun anchor 34f8e1935cebf3e9c284588ca647959cd6d90bc0 round 34837061 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lane — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="lamp" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Lantern Lane</h1>
+        <p>Spot the Difference</p>
+      </div>
+    </div>
+    <div id="sceneTitle">
+      <strong id="sceneName">Seaside Market</strong>
+      <span id="sceneSub">Scene 1 of 4</span>
+    </div>
+    <div id="counter" role="status" aria-live="polite">
+      <strong id="foundCount">0 of 7 found</strong>
+      <span id="remainCount">7 remain</span>
+    </div>
+    <div class="stat"><span>Time</span><strong id="timer">0:00</strong></div>
+    <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+    <div class="stat"><span>Misses</span><strong id="misses">0</strong></div>
+  </header>
+
+  <section id="progressRow" aria-label="Progress">
+    <div id="dots" aria-hidden="true"></div>
+    <p id="message">Compare the two pictures. Click a difference on either side!</p>
+    <div id="sceneDots" aria-label="Choose a scene"></div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel" id="panel0">
+      <canvas id="cv0" width="560" height="420" tabindex="0" aria-label="Left picture. Use arrow keys and Enter, or click a difference."></canvas>
+      <figcaption>Picture A</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel1">
+      <canvas id="cv1" width="560" height="420" tabindex="0" aria-label="Right picture. Use arrow keys and Enter, or click a difference."></canvas>
+      <figcaption>Picture B</figcaption>
+    </figure>
+
+    <div id="overlay" hidden>
+      <div id="card">
+        <div id="cardArt" aria-hidden="true">🏮</div>
+        <h2 id="cardTitle">Lantern Lane</h2>
+        <p id="cardText"></p>
+        <div id="cardStats"></div>
+        <div id="cardButtons"></div>
+        <p id="cardHint">Mouse / touch: click a difference &nbsp;·&nbsp; Keys: arrows + Enter guess, H hint, M mute, P pause</p>
+      </div>
+    </div>
+    <div id="confetti" aria-hidden="true"></div>
+  </section>
+
+  <footer id="controls">
+    <button id="btnHint" type="button">💡 Hint <span id="hintsLeft">(3 left)</span></button>
+    <button id="btnPause" type="button">⏸ Pause</button>
+    <button id="btnRestart" type="button">↺ Restart scene</button>
+    <button id="btnMute" type="button">🔊 Sound on</button>
+    <span id="keysHelp">Arrows move the crosshair · Tab switches picture · Enter guesses</span>
+  </footer>
+</main>
+<script src="src/draw.js"></script>
+<script src="src/scene-market.js"></script>
+<script src="src/scene-cabin.js"></script>
+<script src="src/scene-station.js"></script>
+<script src="src/scene-bakery.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
